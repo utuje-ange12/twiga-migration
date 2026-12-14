@@ -1,0 +1,4 @@
+body { font-family: system-ui; max-width: 40rem; margin: auto; padding: 1rem; }
+body.dark { background: #111; color: #eee; }
+button, input, select { margin: 2px; padding: 6px; }
+li.done span { text-decoration: line-through; }
