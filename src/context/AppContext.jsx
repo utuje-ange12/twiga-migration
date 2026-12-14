@@ -19,7 +19,6 @@ function reducer(state, a) {
     case "SET_SEARCH": return { ...state, search: a.search }
     case "START_TIMER": return { ...state, timer: { running: true, startedAt: Date.now(), subjectId: a.subjectId } }
     case "STOP_TIMER": return { ...state, timer: { running: false }, sessions: [...state.sessions, a.session] }
-    case "TOGGLE_THEME": return { ...state, theme: state.theme === "dark" ? "light" : "dark" }
     case "LOGIN": return { ...state, user: a.user }
     case "LOGOUT": return { ...state, user: null, tasks: [], subjects: initialState.subjects, sessions: [] }
     default: return state

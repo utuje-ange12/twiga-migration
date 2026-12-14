@@ -1,8 +1,8 @@
-import { useEffect } from "react"
-import { useApp } from "./context/AppContext"
+import { useDispatch, useSelector } from "react-redux"
+import { themeToggled } from "./features/uiSlice"
 
 export default function Theme() {
-  const { state, dispatch } = useApp()
-  useEffect(() => { document.body.classList.toggle("dark", state.theme === "dark") }, [state.theme])
-  return <button onClick={() => dispatch({ type: "TOGGLE_THEME" })}>Theme: {state.theme}</button>
+  const theme = useSelector((s) => s.ui.theme)
+  const dispatch = useDispatch()
+  return <button onClick={() => dispatch(themeToggled())}>Theme: {theme}</button>
 }
