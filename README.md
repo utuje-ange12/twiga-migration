@@ -1,16 +1,11 @@
-# React + Vite
+# Twiga (study planner)
+Partners: utuje-ange12 and Anaise2005
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run: `npm install` then `npm run dev`
 
-Currently, two official plugins are available:
+## Discussion
+**Redux or better state placement?** Faster search comes from making it local state. Redux adds selective subscriptions through useSelector and an action log. Splitting contexts could reduce re-renders too, but would not give the log.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Was it worth it?** For an app this small it is extra structure. With 5 more developers, slices and the action log make changes easier to follow.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**With a real backend?** Tasks, subjects and sessions would move to React Query. Theme and timer would stay in Redux.
