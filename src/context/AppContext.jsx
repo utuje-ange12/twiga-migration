@@ -11,10 +11,6 @@ const load = () => JSON.parse(localStorage.getItem("twiga")) ?? initialState
 
 function reducer(state, a) {
   switch (a.type) {
-    case "ADD_TASK": return { ...state, tasks: [...state.tasks, a.task] }
-    case "TOGGLE_TASK": return { ...state, tasks: state.tasks.map((t) => (t.id === a.id ? { ...t, done: !t.done } : t)) }
-    case "DELETE_TASK": return { ...state, tasks: state.tasks.filter((t) => t.id !== a.id) }
-    case "ADD_SUBJECT": return { ...state, subjects: [...state.subjects, a.subject] }
     case "SET_FILTER": return { ...state, filter: a.filter }
     case "SET_SEARCH": return { ...state, search: a.search }
     case "START_TIMER": return { ...state, timer: { running: true, startedAt: Date.now(), subjectId: a.subjectId } }

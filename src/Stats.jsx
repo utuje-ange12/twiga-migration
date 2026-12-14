@@ -1,12 +1,14 @@
+import { useSelector } from "react-redux"
 import { useApp } from "./context/AppContext"
 
 export default function Stats() {
   const { state } = useApp()
+  const subjects = useSelector((s) => s.subjects)
   const since = Date.now() - 7 * 864e5
   return (
     <section>
       <h2>Last 7 days</h2>
-      {state.subjects.map((s) => {
+      {subjects.map((s) => {
         const ms = state.sessions
           .filter((x) => x.subjectId === s.id && x.startedAt >= since)
           .reduce((n, x) => n + x.stoppedAt - x.startedAt, 0)
