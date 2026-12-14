@@ -2,10 +2,10 @@ import { useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { selectCompletedCount, selectOverdueTasks, taskAdded, taskDeleted, taskToggled } from "./features/tasksSlice"
 import { subjectAdded } from "./features/subjectsSlice"
+import { useApp } from "./context/AppContext"
 
 export default function TaskList() {
-  const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState(() => new URLSearchParams(location.search).get("filter") ?? "all")
+  const { state, dispatch } = useApp()
   const reduxDispatch = useDispatch()
   const tasks = useSelector((s) => s.tasks)
   const subjects = useSelector((s) => s.subjects)
@@ -16,10 +16,6 @@ export default function TaskList() {
   const [subjectId, setSubjectId] = useState("math")
   const [name, setName] = useState("")
 
-  const changeFilter = (value) => {
-    setFilter(value)
-    history.replaceState(null, "", `?filter=${value}`)
-  }
   const addTask = () => {
     if (!title.trim()) return
     reduxDispatch(taskAdded({ title, due, subjectId }))
@@ -32,8 +28,8 @@ export default function TaskList() {
   }
   const shown = tasks.filter(
     (t) =>
-      t.title.toLowerCase().includes(search.toLowerCase()) &&
-      (filter === "all" || t.done === (filter === "done")),
+      t.title.toLowerCase().includes(state.search.toLowerCase()) &&
+      (state.filter === "all" || t.done === (state.filter === "done")),
   )
 
   return (
@@ -50,8 +46,8 @@ export default function TaskList() {
       </select>
       <button onClick={addTask}>Add task</button>
       <br />
-      <input placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} />
-      <select aria-label="Filter" value={filter} onChange={(e) => changeFilter(e.target.value)}>
+      <input placeholder="Search" value={state.search} onChange={(e) => dispatch({ type: "SET_SEARCH", search: e.target.value })} />
+      <select aria-label="Filter" value={state.filter} onChange={(e) => dispatch({ type: "SET_FILTER", filter: e.target.value })}>
         <option>all</option><option>open</option><option>done</option>
       </select>
       <ul>

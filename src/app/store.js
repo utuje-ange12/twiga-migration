@@ -4,12 +4,11 @@ import tasks from "../features/tasksSlice"
 import subjects from "../features/subjectsSlice"
 import timer from "../features/timerSlice"
 import sessions from "../features/sessionsSlice"
-import auth from "../features/authSlice"
 
 const saved = JSON.parse(localStorage.getItem("twiga-rtk")) ?? undefined
 
 export const store = configureStore({
-  reducer: { ui, tasks, subjects, timer, sessions, auth },
+  reducer: { ui, tasks, subjects, timer, sessions },
   preloadedState: saved,
 })
 
