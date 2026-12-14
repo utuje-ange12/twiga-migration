@@ -1,5 +1,7 @@
 import { createSelector, createSlice, nanoid } from "@reduxjs/toolkit"
 
+import { loggedOut } from "./authSlice"
+
 const tasksSlice = createSlice({
   name: "tasks",
   initialState: [],
@@ -13,6 +15,9 @@ const tasksSlice = createSlice({
       if (task) task.done = !task.done
     },
     taskDeleted: (state, action) => state.filter((t) => t.id !== action.payload),
+  },
+  extraReducers: (builder) => {
+    builder.addCase(loggedOut, () => tasksSlice.getInitialState())
   },
 })
 export const { taskAdded, taskToggled, taskDeleted } = tasksSlice.actions

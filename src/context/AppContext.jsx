@@ -11,10 +11,6 @@ const load = () => JSON.parse(localStorage.getItem("twiga")) ?? initialState
 
 function reducer(state, a) {
   switch (a.type) {
-    case "SET_FILTER": return { ...state, filter: a.filter }
-    case "SET_SEARCH": return { ...state, search: a.search }
-    case "LOGIN": return { ...state, user: a.user }
-    case "LOGOUT": return { ...state, user: null, tasks: [], subjects: initialState.subjects, sessions: [] }
     default: return state
   }
 }
