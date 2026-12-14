@@ -13,10 +13,6 @@ function reducer(state, a) {
   switch (a.type) {
     case "SET_FILTER": return { ...state, filter: a.filter }
     case "SET_SEARCH": return { ...state, search: a.search }
-    case "START_TIMER": return { ...state, timer: { running: true, startedAt: Date.now(), subjectId: a.subjectId } }
-    case "STOP_TIMER": return { ...state, timer: { running: false }, sessions: [...state.sessions, a.session] }
-    case "LOGIN": return { ...state, user: a.user }
-    case "LOGOUT": return { ...state, user: null, tasks: [], subjects: initialState.subjects, sessions: [] }
     default: return state
   }
 }
